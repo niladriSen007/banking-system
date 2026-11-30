@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: post-service-pg
+  flyway:
+    enabled: true
+    locations: classpath:db/migrations
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    default-schema: banking
+    schemas: banking
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: banking
+  datasource:
+    url: jdbc:postgresql://localhost:5433/transaction_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+server:
+  port: 5007

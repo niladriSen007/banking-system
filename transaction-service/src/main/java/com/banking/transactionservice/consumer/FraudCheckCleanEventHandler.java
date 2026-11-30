@@ -23,7 +23,6 @@ public class FraudCheckCleanEventHandler
 		implements KafkaEventHandler<CleanTransactionEvent> {
 
 	private final ITransactionService transactionService;
-	private final ObjectMapper objectMapper;
 
 	@Override
 	public void handle(CleanTransactionEvent cleanTransactionEvent) {

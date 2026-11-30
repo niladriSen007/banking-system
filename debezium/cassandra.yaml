@@ -1,0 +1,52 @@
+# =========================================================================
+# Main Cassandra System Properties Configurations
+# =========================================================================
+cluster_name: post-service-cluster
+num_tokens: 16
+hinted_handoff_enabled: true
+max_hint_window_in_ms: 10800000 # 3 hours
+hinted_handoff_throttle_in_kb: 1024
+max_hints_delivery_threads: 2
+hints_directory: /var/lib/cassandra/hints
+
+# 1. Component Allocators & Paths
+partitioner: org.apache.cassandra.dht.Murmur3Partitioner
+data_file_directories:
+  - /var/lib/cassandra/data
+commitlog_directory: /var/lib/cassandra/commitlog
+saved_caches_directory: /var/lib/cassandra/saved_caches
+
+# 2. Commitlog Rules
+commitlog_sync: periodic
+commitlog_sync_period_in_ms: 10000
+commitlog_segment_size_in_mb: 32
+
+# 3. Seed Provider & Cluster Communications Network Mappings
+seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+      - seeds: "172.20.0.6"
+
+# 4. Storage Ports
+storage_port: 7000
+ssl_storage_port: 7001
+
+# =========================================================================
+# 5. Client & Native Network RPC Listeners
+# =========================================================================
+listen_address: 172.20.0.6
+rpc_address: 0.0.0.0
+
+# ADD THIS LINE DIRECTLY BELOW RPC_ADDRESS
+broadcast_rpc_address: 172.20.0.6
+
+native_transport_port: 9042
+
+# 6. Endpoint Snitch Layout
+endpoint_snitch: SimpleSnitch
+
+# =========================================================================
+# CRITICAL: CDC (Change Data Capture) Configuration Properties
+# =========================================================================
+cdc_enabled: true
+cdc_raw_directory: /var/lib/cassandra/cdc_raw

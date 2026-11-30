@@ -63,7 +63,7 @@ public class AppUserDetailsService implements UserDetailsService {
 			log.info("No user found with id: " + id);
 			throw new UsernameNotFoundException("User with - " + id + " does not exist");
 		}
-		log.info("User with - " + id + " found from database");
+		log.info("User with id- " + id + " found from database");
 
 		// Add authorities
 		Set<GrantedAuthority> grantedAuthorities = new HashSet<>(Set.of(new SimpleGrantedAuthority(user.get().getRole().name())));
@@ -74,4 +74,28 @@ public class AppUserDetailsService implements UserDetailsService {
 				grantedAuthorities
 		);
 	}
+
+
+	public UserInfoService loadUserByUserName(String userName) {
+		//Find the user in the database
+		Optional<UserEntity> user = authRepository.findByEmail(userName);
+
+		//If user does not exists then throw UsernameNotFound Exception
+		if (user.isEmpty()) {
+			log.info("No user found with username: " + userName);
+			throw new UsernameNotFoundException("User with - " + userName + " does not exist");
+		}
+		log.info("User with name - " + userName + " found from database");
+
+		// Add authorities
+		Set<GrantedAuthority> grantedAuthorities = new HashSet<>(Set.of(new SimpleGrantedAuthority(user.get().getRole().name())));
+		user.get().getPermissions().forEach(permission -> grantedAuthorities.add(new SimpleGrantedAuthority(permission.name())));
+
+		return new UserInfoService(
+				user.get(),
+				grantedAuthorities
+		);
+	}
+
+
 }

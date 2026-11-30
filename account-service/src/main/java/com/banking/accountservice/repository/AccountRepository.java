@@ -38,4 +38,6 @@ public interface AccountRepository extends JpaRepository<Account,Long> {
                 UPDATE Account a SET a.accountStatus = "BLOCKED"
             """)
     int markAccountAsBlocked(String accountNumber);
+
+    Optional<Account> findByEmail(String email);
 }

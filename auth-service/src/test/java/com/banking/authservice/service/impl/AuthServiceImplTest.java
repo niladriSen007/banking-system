@@ -63,7 +63,7 @@ class AuthServiceImplTest {
 		when(sessionService.validateSession("refresh-token")).thenReturn(true);
 		when(jwtService.getUserIdFromToken("refresh-token")).thenReturn("123");
 		when(authRepository.findById("123")).thenReturn(Optional.of(user));
-		when(jwtService.validateToken("refresh-token")).thenReturn(true);
+//		when(jwtService.validateToken("refresh-token")).thenReturn(true);
 		when(appUserDetailsService.loadUserByUsername(user.getEmail())).thenReturn(userDetails);
 		when(jwtService.generateAccessToken(any(), eq(123L))).thenReturn("new-access-token");
 

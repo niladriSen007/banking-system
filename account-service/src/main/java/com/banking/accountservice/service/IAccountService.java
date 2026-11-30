@@ -23,4 +23,6 @@ public interface IAccountService {
     BigDecimal deductBalance(String accountNumber, BigDecimal amount);
 
     BigDecimal creditBalnce(String accountNumber, BigDecimal amount);
+
+	AccountResponse getAccountDetailsByEmail(@Valid String email);
 }

@@ -21,19 +21,19 @@ import java.util.UUID;
 public class OutboxEventKey implements Serializable {
 
 	@PrimaryKeyColumn(
-			name = "bucketdate",
+			name = "bucket_date",
 			type = PrimaryKeyType.PARTITIONED
 	)
 	private LocalDate bucketDate;
 
 	@PrimaryKeyColumn(
-			name = "eventtime",
+			name = "event_time",
 			type = PrimaryKeyType.CLUSTERED
 	)
 	private LocalDateTime eventTime;
 
 	@PrimaryKeyColumn(
-			name = "eventid",
+			name = "event_id",
 			type = PrimaryKeyType.CLUSTERED
 	)
 	private UUID eventId;

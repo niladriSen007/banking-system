@@ -14,10 +14,14 @@ public interface ConnectionRepository extends JpaRepository<Connection, String> 
 	boolean existsByFollowerIdAndFolloweeId(String currentUserId, String targetUserId);
 
 	@Query("""
-				SELECT c FROM Connection c
-				WHERE (c.followerId = :currentUserId
-				OR c.followeeId = :currentUserId)
-				AND c.connectionStatus = :status
+				SELECT  DISTINCT
+							CASE
+								WHEN c.followerId = :currentUserId then c.foloweeId
+								ELSE c.followerId
+							END AS user_id
+							FROM Connection c
+							WHERE (c.followerId = :currentUserId OR c.followeeId = :currentUserId)
+							AND c.connectionStatus = :status
 			""")
-	List<Connection> findUserConnections(@Param("currentUserId") String currentUserId,@Param("status") ConnectionStatus status);
+	List<Connection> findUserConnections(@Param("currentUserId") String currentUserId, @Param("status") ConnectionStatus status);
 }

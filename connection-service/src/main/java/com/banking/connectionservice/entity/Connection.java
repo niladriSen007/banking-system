@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @Setter
 @Builder
 @RequiredArgsConstructor
-@Table(name="connection")
+@Table(name="connections")
 public class Connection {
 
 	@Id

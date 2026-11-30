@@ -12,31 +12,18 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("outbox_events")
+@Table("outbox_events_cdc")
 public class OutboxEvent {
 
 	@PrimaryKey
 	private OutboxEventKey key;
 
-	@Column("aggregateid")
+	@Column("aggregate_id")
 	private UUID aggregateId;
 
-	@Column("eventtype")
+	@Column("event_type")
 	private String eventType;
 
 	private String payload;
 
-	private String status;
-
-	@Column("retrycount")
-	private Integer retryCount;
-
-	@Column("lastattemptat")
-	private Instant lastAttemptAt;
-
-	@Column("publishedat")
-	private Instant publishedAt;
-
-	@Column("lasterror")
-	private String lastError;
 }

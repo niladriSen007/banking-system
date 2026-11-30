@@ -7,8 +7,10 @@ services:
   # =========================================================
 
   redis:
-    image: redis:latest
+    image: redis:7.4
     container_name: redis
+
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
 
     ports:
       - "6379:6379"
@@ -418,7 +420,6 @@ services:
 #    restart: on-failure
 #    networks:
 #      - banking-network
-
 
 # =========================================================
 # VOLUMES DECLARATION

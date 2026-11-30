@@ -51,6 +51,7 @@ public class JWTFilter extends OncePerRequestFilter {
 			String authHeader = request.getHeader("Authorization");
 			String token = "";
 			String userId = null;
+			String userName = null;
 
 			if (authHeader == null || !authHeader.startsWith("Bearer ")) {
 				filterChain.doFilter(request, response);
@@ -58,6 +59,7 @@ public class JWTFilter extends OncePerRequestFilter {
 			} else {
 				token = authHeader.substring(7);
 				userId = jwtService.getUserIdFromToken(token);
+				userName = jwtService.getUserNameFromToken(token);
 			}
 
 			if (token == null) {
@@ -72,9 +74,9 @@ public class JWTFilter extends OncePerRequestFilter {
 				}
 			}
 
-			if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-				UserDetails userDetails = appUserDetailsService.loadUserByUserId(userId);
-				if (jwtService.validateToken(token)) {
+			if (userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+				UserDetails userDetails = appUserDetailsService.loadUserByUserName(userName);
+				if (jwtService.validateToken(token,userDetails,userName)) {
 					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
 							userDetails,
 							null,

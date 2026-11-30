@@ -10,6 +10,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -32,7 +33,7 @@ public class JWTService {
 	private final PrivateKey privateKey;
 	private final PublicKey publicKey;
 
-	public JWTService(JwtProperties jwtProperties,PrivateKey privateKey, ResourceLoader resourceLoader) {
+	public JWTService(JwtProperties jwtProperties, PrivateKey privateKey, ResourceLoader resourceLoader) {
 		this.jwtProperties = jwtProperties;
 		this.privateKey = privateKey;
 		this.publicKey = loadPublicKey(
@@ -176,7 +177,13 @@ public class JWTService {
 
 	public String getUserIdFromToken(String token) {
 
-		Claims claims = Jwts.parser()
+		Claims claims = extractClaims(token);
+
+		return claims.getSubject();
+	}
+
+	private Claims extractClaims(String token) {
+		return Jwts.parser()
 				.verifyWith(publicKey)
 				.requireIssuer(jwtProperties.getIssuer())
 				.requireAudience(jwtProperties.getAudience())
@@ -184,21 +191,31 @@ public class JWTService {
 				.build()
 				.parseSignedClaims(token)
 				.getPayload();
-
-		return claims.getSubject();
 	}
 
-	public boolean validateToken(String token) {
-		String userId = getUserIdFromToken(token);
+	public boolean validateToken(String token, UserDetails userDetails, String userName) {
+		boolean tokenCheck = userName.equals(userDetails.getUsername()) && !isTokenExpired(token);
 		try {
 			Jwts.parser()
 					.verifyWith(publicKey)
 					.build()
 					.parseSignedClaims(token);
-			return true;
+			return tokenCheck;
 		} catch (Exception e) {
 			return false;
 		}
+	}
+
+	public String getUserNameFromToken(String token) {
+
+		Claims claims = extractClaims(token);
+
+		return claims.get("email", String.class);
+	}
+
+	public boolean isTokenExpired(String token) {
+		Claims claims = extractClaims(token);
+		return claims.getExpiration().before(new Date());
 	}
 
 }

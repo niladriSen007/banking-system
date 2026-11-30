@@ -42,6 +42,17 @@ public class AccountController {
         );
     }
 
+
+    @GetMapping("/by-email")
+    public ResponseEntity<ApiResponse<AccountResponse>> getAccountByEmail(@RequestParam(name = "email") @Valid String email) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        accountService.getAccountDetailsByEmail(email),
+                        HttpStatus.OK.value()
+                )
+        );
+    }
+
     @PatchMapping("/{accountNumber}")
     public ResponseEntity<ApiResponse<AccountResponse>> updateAccount(@RequestBody @Valid UpdateAccountRequest updateAccountRequest,
                                                                       @PathVariable(name = "accountNumber") String accountNumber

@@ -143,13 +143,14 @@ public class AuthServiceImpl implements IAuthService {
 			throw new InvalidCredentialsException("Invalid refresh token");
 
 		String userIdFromToken = jwtService.getUserIdFromToken(refreshTokenValue);
-		Optional<UserEntity> userFromToken = authRepository.findById(userIdFromToken);
-		if (userFromToken.isEmpty())
+		String userNameFromToken = jwtService.getUserNameFromToken(refreshTokenValue);
+		Optional<UserEntity> userFromToken = authRepository.findByEmail(userNameFromToken);
+		UserDetails userDetails = appUserDetailsService.loadUserByUsername(userFromToken.get().getEmail());
+		if (userNameFromToken.isEmpty())
 			throw new AuthenticationServiceException("User not found");
-		if (!jwtService.validateToken(refreshTokenValue)) {
+		if (!jwtService.validateToken(refreshTokenValue,userDetails,userNameFromToken)) {
 			throw new JwtException("Invalid refresh token");
 		}
-		UserDetails userDetails = appUserDetailsService.loadUserByUsername(userFromToken.get().getEmail());
 		Authentication authentication = new UsernamePasswordAuthenticationToken(
 				userDetails,
 				null,

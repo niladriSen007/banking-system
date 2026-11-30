@@ -17,6 +17,7 @@
         <option value="$PROJECT_DIR$/feed-service/pom.xml" />
         <option value="$PROJECT_DIR$/search-service/pom.xml" />
         <option value="$PROJECT_DIR$/connection-service/pom.xml" />
+        <option value="$PROJECT_DIR$/post-service-pg/pom.xml" />
       </list>
     </option>
   </component>

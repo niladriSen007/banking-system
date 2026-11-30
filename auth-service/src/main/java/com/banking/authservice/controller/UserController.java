@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/auth/users")
+@RequestMapping("/api/v1/users")
 @Slf4j
 public class UserController {
 	private final IUserService userService;
