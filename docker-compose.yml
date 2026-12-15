@@ -2,6 +2,313 @@ version: '3.8'
 
 services:
 
+  service-discovery:
+    build: ./service-discovery
+    image: banking-service-discovery:1.0.4
+    container_name: service-discovery
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=service-discovery
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "8761:8761"
+    networks:
+      - banking-network
+
+  # =========================================================
+  # ACCOUNT-SERVICE
+  # =========================================================
+  account-service:
+    build: ./account-service
+    image: banking-account-service:1.0.4
+    container_name: account-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+        - -javaagent:/otel/opentelemetry-javaagent.jar
+        - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+        - -Dotel.service.name=account-service
+        - -Dotel.javaagent.debug=true
+        - -jar
+        - /app/app.jar
+    depends_on:
+      - otel-collector
+      - postgres-account
+    ports:
+      - "5001:5001"
+    networks:
+      - banking-network
+
+  api-gateway:
+    build: ./api-gateway
+    image: banking-api-gateway:1.0.4
+    container_name: api-gateway
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=api-gateway
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5002:5002"
+    networks:
+      - banking-network
+
+  auth-service:
+    build: ./auth-service
+    image: banking-auth-service:1.0.4
+    container_name: auth-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=auth-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+      - postgres-auth
+    ports:
+      - "5003:5003"
+    networks:
+      - banking-network
+
+  connection-service:
+    build: ./connection-service
+    image: banking-connection-service:1.0.4
+    container_name: connection-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=connection-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5004:5004"
+    networks:
+      - banking-network
+
+  feed-service:
+    build: ./feed-service
+    image: banking-feed-service:1.0.4
+    container_name: feed-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=feed-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5005:5005"
+    networks:
+      - banking-network
+
+  fraud-detection-service:
+    build: ./fraud-detection-service
+    image: banking-fraud-detection-service:1.0.4
+    container_name: fraud-detection-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=fraud-detection-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+      - postgres-fraud-detection
+    ports:
+      - "5006:5006"
+    networks:
+      - banking-network
+
+  notification-service:
+    build: ./notification-service
+    image: banking-notification-service:1.0.4
+    container_name: notification-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=notification-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5007:5007"
+    networks:
+      - banking-network
+
+  payment-service:
+    build: ./payment-service
+    image: banking-payment-service:1.0.4
+    container_name: payment-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=payment-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5008:5008"
+    networks:
+      - banking-network
+
+  post-service:
+    build: ./post-service
+    image: banking-post-service:1.0.4
+    container_name: post-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=post-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+      - postgres-post
+    ports:
+      - "5009:5009"
+    networks:
+      - banking-network
+
+  post-service-pg:
+    build: ./post-service-pg
+    image: banking-post-service-pg:1.0.4
+    container_name: post-service-pg
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=post-service-pg
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5010:5010"
+    networks:
+      - banking-network
+
+  search-service:
+    build: ./search-service
+    image: banking-search-service:1.0.4
+    container_name: search-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=search-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+    ports:
+      - "5011:5011"
+    networks:
+      - banking-network
+
+  transaction-service:
+    build: ./transaction-service
+    image: banking-transaction-service:1.0.4
+    container_name: transaction-service
+    volumes:
+      - ./distributed-tracing/docker-volume/otel:/otel
+    entrypoint: ["java"]
+    command:
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=transaction-service
+      - -jar
+      - /app/app.jar
+    depends_on:
+      - otel-collector
+      - postgres-transaction
+    ports:
+      - "5012:5012"
+    networks:
+      - banking-network
+
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.158.0
+    container_name: otel-collector
+    command: ["--config=/etc/otel/collector-config.yml"]
+    volumes:
+      - ./distributed-tracing/docker-volume/collector-config.yml:/etc/otel/collector-config.yml
+    networks:
+      - banking-network
+
+  tempo:
+    image: grafana/tempo:3.0.2
+    container_name: tempo
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./distributed-tracing/docker-volume/tempo.yml:/etc/tempo.yaml
+    depends_on:
+      - otel-collector
+    networks:
+      - banking-network
+
+  grafana:
+    image: grafana/grafana:13.1.3
+    container_name: grafana
+    volumes:
+      - ./distributed-tracing/docker-volume/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasource.yaml
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - tempo
+    networks:
+      - banking-network
+
+
+
   # =========================================================
   # REDIS
   # =========================================================
@@ -180,26 +487,26 @@ services:
     networks:
       - banking-network
 
-#  # =========================================================
-#  # CASSANDRA - POST SERVICE
-#  # =========================================================
-#  cassandra-post:
-#    image: cassandra:5.0
-#    container_name: post-service-cassandra
-#    ports:
-#      - "9042:9042"
-#    environment:
-#      CASSANDRA_CLUSTER_NAME: post-service-cluster
-#      CASSANDRA_DC: datacenter1
-#      CASSANDRA_RACK: rack1
-#      MAX_HEAP_SIZE: 1G
-#      HEAP_NEWSIZE: 256M
-#    volumes:
-#      # Mounts your custom local cassandra.yaml configurations to enable CDC options automatically
-#      - ./debezium/cassandra.yaml:/etc/cassandra/cassandra.yaml
-#      - cassandra_data:/var/lib/cassandra
-#    networks:
-#      - banking-network
+  #  # =========================================================
+  #  # CASSANDRA - POST SERVICE
+  #  # =========================================================
+  #  cassandra-post:
+  #    image: cassandra:5.0
+  #    container_name: post-service-cassandra
+  #    ports:
+  #      - "9042:9042"
+  #    environment:
+  #      CASSANDRA_CLUSTER_NAME: post-service-cluster
+  #      CASSANDRA_DC: datacenter1
+  #      CASSANDRA_RACK: rack1
+  #      MAX_HEAP_SIZE: 1G
+  #      HEAP_NEWSIZE: 256M
+  #    volumes:
+  #      # Mounts your custom local cassandra.yaml configurations to enable CDC options automatically
+  #      - ./debezium/cassandra.yaml:/etc/cassandra/cassandra.yaml
+  #      - cassandra_data:/var/lib/cassandra
+  #    networks:
+  #      - banking-network
 
 
   # =========================================================
@@ -364,9 +671,9 @@ services:
       - banking-network
 
 
-  # =========================================================
-  # STANDALONE DEBEZIUM CASSANDRA AGENT (Debezium Server)
-  # =========================================================
+# =========================================================
+# STANDALONE DEBEZIUM CASSANDRA AGENT (Debezium Server)
+# =========================================================
 #  debezium-cassandra-agent:
 #    image: quay.io/debezium/server:3.0.1.Final
 #    container_name: debezium-cassandra-agent
