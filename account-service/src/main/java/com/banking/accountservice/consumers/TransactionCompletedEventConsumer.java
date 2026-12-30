@@ -36,7 +36,7 @@ public class TransactionCompletedEventConsumer {
                 "Received transaction completed event for recipient account number: {}",
                 recipientAccountNumber
         );
-        accountService.creditBalnce(recipientAccountNumber, amount);
+        accountService.creditBalance(recipientAccountNumber, amount);
     }
 
 

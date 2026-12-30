@@ -18,6 +18,12 @@
         <option value="$PROJECT_DIR$/search-service/pom.xml" />
         <option value="$PROJECT_DIR$/connection-service/pom.xml" />
         <option value="$PROJECT_DIR$/post-service-pg/pom.xml" />
+        <option value="$PROJECT_DIR$/movie-service/pom.xml" />
+        <option value="$PROJECT_DIR$/booking-service/pom.xml" />
+        <option value="$PROJECT_DIR$/payment-service-bms/pom.xml" />
+        <option value="$PROJECT_DIR$/ai-service/pom.xml" />
+        <option value="$PROJECT_DIR$/common-logging/pom.xml" />
+        <option value="$PROJECT_DIR$/saga-orchestrator-service/pom.xml" />
       </list>
     </option>
   </component>

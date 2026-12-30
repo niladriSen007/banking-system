@@ -17,6 +17,29 @@
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
         </processorPath>
+        <module name="account-service" />
+      </profile>
+      <profile name="Annotation profile for payment-service-bms" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="payment-service-bms" />
+        <module name="common-logging" />
+        <module name="ai-service" />
+        <module name="booking-service" />
+      </profile>
+      <profile name="Annotation profile for transaction-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
         <module name="connection-service" />
         <module name="post-service" />
         <module name="auth-service" />
@@ -27,24 +50,39 @@
         <module name="fraud-detection-service" />
         <module name="api-gateway" />
         <module name="transaction-service" />
-        <module name="account-service" />
         <module name="notification-service" />
+      </profile>
+      <profile name="Annotation profile for movie-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="movie-service" />
+        <module name="saga-orchestrator-service" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="account-service" options="-parameters" />
+      <module name="ai-service" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
       <module name="auth-service" options="-parameters" />
+      <module name="booking-service" options="-parameters" />
+      <module name="common-logging" options="-parameters" />
       <module name="config-server" options="-parameters" />
       <module name="connection-service" options="-parameters" />
       <module name="feed-service" options="-parameters" />
       <module name="fraud-detection-service" options="-parameters" />
+      <module name="movie-service" options="-parameters" />
       <module name="notification-service" options="-parameters" />
       <module name="payment-service" options="-parameters" />
+      <module name="payment-service-bms" options="-parameters" />
       <module name="post-service" options="-parameters" />
       <module name="post-service-pg" options="-parameters" />
+      <module name="saga-orchestrator-service" options="-parameters" />
       <module name="search-service" options="-parameters" />
       <module name="service-discovery" options="-parameters" />
       <module name="transaction-service" options="-parameters" />

@@ -12,8 +12,6 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-
-
     @ExceptionHandler(AccountAlreadyExistsException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccountAlreadyExistsException(AccountAlreadyExistsException e) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)

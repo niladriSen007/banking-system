@@ -23,73 +23,80 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 @Table(
-		name = "users"
+        name = "users",
+        schema = "banking"
 )
 public class UserEntity {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@Column(nullable = false)
-	private String firstName;
+    @Column(nullable = false)
+    private String firstName;
 
-	@Column(nullable = false)
-	private String lastName;
+    @Column(nullable = false)
+    private String lastName;
 
-	@Column(nullable = false, unique = true)
-	private String email;
+    @Column(nullable = false, unique = true)
+    private String email;
 
-	@Column(nullable = false)
-	private String password;
+    @Column(nullable = false)
+    private String password;
 
-	@Column(nullable = false)
-	private String phoneNumber;
+    @Column(nullable = false)
+    private String phoneNumber;
 
-	private String headline;
+    private String headline;
 
-	private String about;
+    private String about;
 
-	private String location;
+    private String location;
 
-	@Column
-	private String profileImage;
+    @Column
+    private String profileImage;
 
-	@Column
-	private String coverImage;
+    @Column
+    private String coverImage;
 
-	@Builder.Default
-	@Column(nullable = false)
-	@Enumerated(EnumType.STRING)
-	private UserRole role = UserRole.CUSTOMER;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            schema = "banking",
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<UserRole> roles = new HashSet<>();
 
-	@Column(nullable = false)
-	@Enumerated(EnumType.STRING)
-	private Set<UserPermission> permissions = new HashSet<>();
+@ElementCollection(fetch=FetchType.EAGER)
+@CollectionTable(schema="banking",name="user_permissions",joinColumns=@JoinColumn(name="user_id"))
+    @Column(name="permission",nullable = false)
+    @Enumerated(EnumType.STRING)
+    private Set<UserPermission> permissions = new HashSet<>();
 
-	@Builder.Default
-	@Column(nullable = false)
-	@Enumerated(EnumType.STRING)
-	private UserStatus status = UserStatus.ACTIVE;
+    @Builder.Default
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UserStatus status = UserStatus.ACTIVE;
 
-	@ElementCollection
-	@CollectionTable(
-			name = "user_skills",
-			joinColumns = @JoinColumn(
-					name = "user_id"
-			)
-	)
-	@Column(name = "skills")
-	private List<String> skills = new ArrayList<>();
+    @ElementCollection
+    @CollectionTable(
+            name = "user_skills",
+            joinColumns = @JoinColumn(
+                    name = "user_id"
+            )
+    )
+    @Column(name = "skills")
+    private List<String> skills = new ArrayList<>();
 
-	@CreationTimestamp
-	@Column(nullable = false, updatable = false)
-	private LocalDateTime createdAt;
+    @CreationTimestamp
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
-	@UpdateTimestamp
-	@Column(nullable = false)
-	private LocalDateTime updatedDate;
+    @UpdateTimestamp
+    @Column(nullable = false)
+    private LocalDateTime updatedDate;
 
-	private LocalDateTime deletedAt;
+    private LocalDateTime deletedAt;
 
-	private LocalDateTime suspendedAt;
+    private LocalDateTime suspendedAt;
 }

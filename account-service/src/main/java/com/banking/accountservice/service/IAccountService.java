@@ -6,11 +6,12 @@ import com.banking.accountservice.dto.response.AccountResponse;
 import jakarta.validation.Valid;
 
 import java.math.BigDecimal;
+import java.util.concurrent.CompletableFuture;
 
 public interface IAccountService {
     AccountResponse createAccount(@Valid AccountRequest accountRequest);
 
-    AccountResponse getAccountDetails(@Valid String accountNumber);
+    CompletableFuture<AccountResponse> getAccountDetails(@Valid String accountNumber);
 
     AccountResponse updateAccountDetails(String accountNumber, @Valid UpdateAccountRequest updateAccountRequest);
 
@@ -22,7 +23,7 @@ public interface IAccountService {
 
     BigDecimal deductBalance(String accountNumber, BigDecimal amount);
 
-    BigDecimal creditBalnce(String accountNumber, BigDecimal amount);
+    BigDecimal creditBalance(String accountNumber, BigDecimal amount);
 
 	AccountResponse getAccountDetailsByEmail(@Valid String email);
 }

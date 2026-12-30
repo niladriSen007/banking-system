@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequiredArgsConstructor
@@ -33,13 +34,16 @@ public class AccountController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<AccountResponse>> getAccount(@RequestParam(name = "accountNumber") @Valid String accountNumber) {
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        accountService.getAccountDetails(accountNumber),
-                        HttpStatus.OK.value()
-                )
-        );
+    public CompletableFuture<ResponseEntity<ApiResponse<AccountResponse>>> getAccount(@RequestParam(name = "accountNumber") @Valid String accountNumber) {
+        return accountService.getAccountDetails(accountNumber)
+                .thenApply(accountResponse ->
+                        ResponseEntity.ok(
+                                ApiResponse.success(
+                                        accountResponse,
+                                        HttpStatus.OK.value()
+                                )
+                        )
+                );
     }
 
 
@@ -126,7 +130,7 @@ public class AccountController {
     ) {
         return ResponseEntity.ok(
                 ApiResponse.success(
-                        accountService.creditBalnce(accountNumber, amount),
+                        accountService.creditBalance(accountNumber, amount),
                         HttpStatus.OK.value()
                 )
         );

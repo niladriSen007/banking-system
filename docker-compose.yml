@@ -8,7 +8,7 @@ services:
     container_name: service-discovery
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -31,17 +31,18 @@ services:
     container_name: account-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
-        - -javaagent:/otel/opentelemetry-javaagent.jar
-        - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
-        - -Dotel.service.name=account-service
-        - -Dotel.javaagent.debug=true
-        - -jar
-        - /app/app.jar
+      - -javaagent:/otel/opentelemetry-javaagent.jar
+      - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
+      - -Dotel.service.name=account-service
+      - -Dotel.javaagent.debug=true
+      - -jar
+      - /app/app.jar
     depends_on:
       - otel-collector
       - postgres-account
+      - redis
     ports:
       - "5001:5001"
     networks:
@@ -53,7 +54,7 @@ services:
     container_name: api-gateway
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -73,7 +74,7 @@ services:
     container_name: auth-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -94,7 +95,7 @@ services:
     container_name: connection-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -114,7 +115,7 @@ services:
     container_name: feed-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -134,7 +135,7 @@ services:
     container_name: fraud-detection-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -155,7 +156,7 @@ services:
     container_name: notification-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -175,7 +176,7 @@ services:
     container_name: payment-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -195,7 +196,7 @@ services:
     container_name: post-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -216,7 +217,7 @@ services:
     container_name: post-service-pg
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -236,7 +237,7 @@ services:
     container_name: search-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -256,7 +257,7 @@ services:
     container_name: transaction-service
     volumes:
       - ./distributed-tracing/docker-volume/otel:/otel
-    entrypoint: ["java"]
+    entrypoint: [ "java" ]
     command:
       - -javaagent:/otel/opentelemetry-javaagent.jar
       - -Dotel.javaagent.configuration-file=/otel/opentelemetry-config.properties
@@ -275,7 +276,7 @@ services:
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.158.0
     container_name: otel-collector
-    command: ["--config=/etc/otel/collector-config.yml"]
+    command: [ "--config=/etc/otel/collector-config.yml" ]
     volumes:
       - ./distributed-tracing/docker-volume/collector-config.yml:/etc/otel/collector-config.yml
     networks:
@@ -284,7 +285,7 @@ services:
   tempo:
     image: grafana/tempo:3.0.2
     container_name: tempo
-    command: ["-config.file=/etc/tempo.yaml"]
+    command: [ "-config.file=/etc/tempo.yaml" ]
     volumes:
       - ./distributed-tracing/docker-volume/tempo.yml:/etc/tempo.yaml
     depends_on:
@@ -314,16 +315,32 @@ services:
   # =========================================================
 
   redis:
-    image: redis:7.4
+    image: redis:8
     container_name: redis
 
-    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    command:
+      - redis-server
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+      - --appendonly
+      - "yes"
 
     ports:
       - "6379:6379"
 
     volumes:
       - redis-data:/data
+
+    healthcheck:
+      test: [ "CMD", "redis-cli", "PING" ]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
+
+    restart: unless-stopped
 
     networks:
       - banking-network
@@ -457,7 +474,7 @@ services:
       - banking-network
 
   # =========================================================
-  # POSTGRESQL - FRAUD DETECTION SERVICE
+  # POSTGRESQL - POST SERVICE
   # =========================================================
 
   postgres-post:
@@ -483,6 +500,39 @@ services:
 
     volumes:
       - postgres-post-data:/var/lib/postgresql
+
+    networks:
+      - banking-network
+
+
+
+  # =========================================================
+  # POSTGRESQL - BOOKING SERVICE
+  # =========================================================
+
+  postgres-booking:
+    image: postgres:18
+    container_name: postgres-booking
+
+    environment:
+      POSTGRES_DB: booking_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+
+    ports:
+      - "5437:5432"
+
+    volumes:
+      - postgres-booking-data:/var/lib/postgresql
 
     networks:
       - banking-network
@@ -622,6 +672,7 @@ services:
 
     depends_on:
       - kafka
+      - postgres-account
       - postgres-transaction
       - postgres-fraud-detection
       - postgres-post
@@ -738,6 +789,7 @@ volumes:
   postgres-account-data:
   postgres-fraud-detection-data:
   postgres-post-data:
+  postgres-booking-data:
 #  cassandra_data:
 #  debezium-cassandra-offsets:
 

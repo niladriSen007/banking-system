@@ -1,4 +1,7 @@
 spring:
+  threads:
+    virtual:
+      enabled: true
   application:
     name: account-service
   kafka:
@@ -44,6 +47,7 @@ spring:
     validate-on-migrate: true
     default-schema: banking
     schemas: banking
+    create-schema: true
   jpa:
     hibernate:
       ddl-auto: none
@@ -117,3 +121,10 @@ management:
   endpoint:
     health:
       show-details: when_authorized
+
+banking:
+  bloom:
+    username:
+      key: banking:account:usernames:v1
+      expected-insertions: 1000000
+      false-positive-probability: 0.001

@@ -16,16 +16,18 @@ import java.math.BigDecimal;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AccountRequest {
 
-
     @NotBlank(message = "Account Holder name must not be blank")
     private String accountHolderName;
 
+    @NotBlank(message = "Account Holder user name must not be blank")
+    private String accountHolderUsername;
+
     @NotBlank(message = "Account holder email must not be blank")
     @Email(message = "Email must be valid")
-    private String email;
+    private String accountHolderEmail;
 
     @NotBlank(message = "Account holder phone number must not be blank")
-    private String phoneNumber;
+    private String accountHolderPhoneNumber;
 
     private AccountType accountType;
 
