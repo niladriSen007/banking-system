@@ -24,6 +24,7 @@
         <option value="$PROJECT_DIR$/ai-service/pom.xml" />
         <option value="$PROJECT_DIR$/common-logging/pom.xml" />
         <option value="$PROJECT_DIR$/saga-orchestrator-service/pom.xml" />
+        <option value="$PROJECT_DIR$/seat-service/pom.xml" />
       </list>
     </option>
   </component>
